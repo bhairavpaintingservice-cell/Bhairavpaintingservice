@@ -4,8 +4,8 @@ import ProtectedEmailLink from "@/components/protected-email-link"
 
 export const metadata: Metadata = {
   alternates: { canonical: '/privacy-policy' },
-  title: "Privacy Policy | Bhairav Painting Service",
-  description: "Privacy Policy for Bhairav Painting Service — what information we collect, why, and how to reach us.",
+  title: "Privacy Policy | Bhairav Painting Services",
+  description: "Privacy Policy for Bhairav Painting Services — what information we collect, why, and how to reach us.",
 }
 
 export default function PrivacyPolicyPage() {
@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
         <div className="mt-8 space-y-8 text-sm leading-relaxed" style={{color:"#374151"}}>
 
           <div>
-            <p>This page explains what information Bhairav Painting Service collects on this website and why.</p>
+            <p>This page explains what information Bhairav Painting Services collects on this website and why.</p>
           </div>
 
           <div>
@@ -67,8 +67,17 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
+            <h2 className="text-lg font-bold mb-3" style={{color:"#1B2B8A"}}>Grievance Officer</h2>
+            <p>Name: Parbhat</p>
+            <p>Designation: Manager</p>
+            <p>Business: Bhairav Painting Services</p>
+            <p>WhatsApp: <a href="https://wa.me/918237111229" className="underline" style={{color:"#1B2B8A"}}>+91 8237111229</a> (WhatsApp only, no calls)</p>
+            <p>Email: <ProtectedEmailLink className="underline" style={{color:"#1B2B8A"}} /></p>
+          </div>
+
+          <div>
             <h2 className="text-lg font-bold mb-3" style={{color:"#1B2B8A"}}>Contact</h2>
-            <p>Bhairav Painting Service</p>
+            <p>Bhairav Painting Services</p>
             <p>Shop No. 03, H. No. 167/4, Gr. Floor, Near Devji Nagar Bus Stop, Opp Muthoot Finance, Narpoli, Bhiwandi - 421302, Maharashtra</p>
             <p>Phone: <a href="tel:+919158800517" className="underline" style={{color:"#1B2B8A"}}>+91 9158800517</a> / <a href="tel:+917387272917" className="underline" style={{color:"#1B2B8A"}}>+91 7387272917</a></p>
             <p>Email: <ProtectedEmailLink className="underline" style={{color:"#1B2B8A"}} /></p>
