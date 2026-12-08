@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import ConsentCheckbox from "@/components/consent-checkbox"
 import { pushLeadEvent, pushWhatsAppFormEvent } from "@/components/call-tracker"
 const serviceOptions = [
   "Residential Painting", "Interior Painting", "Building Painting", "Exterior Painting",
@@ -15,8 +16,10 @@ declare global {
 
 export default function HomeQuoteForm() {
   const [form, setForm] = useState({ name: "", phone: "", service: "", area: "", message: "" })
+  const [consent, setConsent] = useState(false)
 
   const handleSubmit = () => {
+    if (!consent) { alert("Please tick the box to continue."); return }
     if (!form.name || !form.phone) {
       alert("Please enter your name and phone number.")
       return
@@ -69,7 +72,8 @@ export default function HomeQuoteForm() {
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           className="w-full rounded-lg bg-white px-4 py-3 text-sm text-gray-900 outline-none resize-none focus:ring-2 focus:ring-orange-300" />
       </div>
-      <button onClick={handleSubmit}
+      <ConsentCheckbox checked={consent} onChange={setConsent} />
+<button onClick={handleSubmit}
         className="mt-6 w-full rounded-lg bg-[#1B2B8A] py-4 text-base font-bold text-white hover:bg-[#152270] transition-colors">
         🚀 Send Enquiry on WhatsApp
       </button>

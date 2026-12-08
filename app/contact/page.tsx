@@ -1,6 +1,7 @@
   "use client"
 
 import { useState } from "react"
+import ConsentCheckbox from "@/components/consent-checkbox"
 import { useRouter } from "next/navigation"
 import { Phone, Mail, MapPin, Clock, MessageCircle, CheckCircle, Send } from "lucide-react"
 import emailjs from "@emailjs/browser"
@@ -34,6 +35,7 @@ const schemaData = {
 export default function ContactPage() {
   const router = useRouter()
   const [formData, setFormData] = useState({ name: "", phone: "", email: "", service: "", area: "", message: "" })
+  const [consent, setConsent] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [location, setLocation] = useState<{lat: number, lng: number} | null>(null)
@@ -59,6 +61,7 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!consent) { alert("Please tick the box to continue."); return }
     setIsSubmitting(true)
 
     // Lead form conversion tracking (click IDs are attached inside pushLeadEvent)
@@ -384,7 +387,8 @@ export default function ContactPage() {
                     <textarea name="message" value={formData.message} onChange={handleChange} rows={3} placeholder="Tell us about your project — area size, type of painting, timeline..."
                       className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none" />
                   </div>
-                  <button type="submit" disabled={isSubmitting}
+                  <ConsentCheckbox checked={consent} onChange={setConsent} tone="light" />
+          <button type="submit" disabled={isSubmitting}
                     className="w-full flex items-center justify-center gap-2 rounded-lg py-3 text-sm font-bold text-white disabled:opacity-70 transition-colors"
                     style={{backgroundColor:"#1B2B8A"}}>
                     {isSubmitting ? "Sending..." : <><Send className="h-4 w-4" /> Send Enquiry</>}

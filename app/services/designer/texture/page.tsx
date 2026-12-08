@@ -2,6 +2,7 @@
 
 import { pushLeadEvent, pushWhatsAppFormEvent } from "@/components/call-tracker"
 import { useState } from "react"
+import ConsentCheckbox from "@/components/consent-checkbox"
 import Link from "next/link"
 import Image from "next/image"
 import { Phone, MessageCircle, ChevronDown, CheckCircle, Star, Clock, Award, Shield } from "lucide-react"
@@ -100,8 +101,10 @@ const schemaData = {
 export default function DesignerTexturePage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [form, setForm] = useState({ name: "", phone: "", service: "", area: "", message: "" })
+  const [consent, setConsent] = useState(false)
 
   const handleSubmit = () => {
+    if (!consent) { alert("Please tick the box to continue."); return }
     if (!form.name.trim() || !form.phone.trim()) {
       alert("Please enter your name and phone number.")
       return
@@ -524,7 +527,8 @@ export default function DesignerTexturePage() {
               <textarea placeholder="e.g. Bedroom accent wall, living room texture..." rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full rounded-lg px-4 py-3 text-sm focus:outline-none bg-white text-gray-800 resize-none" />
             </div>
             <div className="md:col-span-2">
-              <button
+              <ConsentCheckbox checked={consent} onChange={setConsent} />
+<button
                 type="button"
                 onClick={handleSubmit}
                 className="block w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-4 rounded-lg text-center transition text-lg cursor-pointer"

@@ -4,6 +4,7 @@ import { pushLeadEvent, pushWhatsAppFormEvent } from "@/components/call-tracker"
 import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
+import ConsentCheckbox from "@/components/consent-checkbox"
 import { Phone, MessageCircle, CheckCircle, MapPin, ChevronDown } from "lucide-react"
 
 const servicesIncluded = [
@@ -110,9 +111,11 @@ const schemaData = {
 
 export default function BuildingPaintingPage() {
   const [form, setForm] = useState({ name: "", phone: "", service: "", area: "", message: "" })
+  const [consent, setConsent] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
   const handleSubmit = () => {
+    if (!consent) { alert("Please tick the box to continue."); return }
     if (!form.name || !form.phone) { alert("Please enter your name and phone number."); return }
     pushLeadEvent("building_service_page", { service: form.service, area: form.area }, false, { phone: form.phone, name: form.name, service: form.service, location: form.area, message: form.message })
     const msg = `Hi, I need a Building/Society Painting quote.%0AName: ${encodeURIComponent(form.name)}%0APhone: ${encodeURIComponent(form.phone)}%0AService: ${encodeURIComponent(form.service || "Not specified")}%0AArea: ${encodeURIComponent(form.area || "Not specified")}%0AMessage: ${encodeURIComponent(form.message || "-")}`
@@ -602,7 +605,8 @@ export default function BuildingPaintingPage() {
               <div><label className="block text-xs font-bold uppercase tracking-wide text-white/80 mb-1">Your Area</label><input type="text" placeholder="e.g. Bhiwandi, Thane" value={form.area} onChange={e=>setForm({...form,area:e.target.value})} className="w-full rounded-lg bg-white px-4 py-3 text-sm outline-none" style={{color:"#111827"}}/></div>
             </div>
             <div className="mt-4"><label className="block text-xs font-bold uppercase tracking-wide text-white/80 mb-1">Message (Optional)</label><textarea rows={3} placeholder="Tell us about your project..." value={form.message} onChange={e=>setForm({...form,message:e.target.value})} className="w-full rounded-lg bg-white px-4 py-3 text-sm outline-none resize-none" style={{color:"#111827"}}/></div>
-            <button onClick={handleSubmit} className="mt-6 w-full rounded-lg bg-[#1B2B8A] py-4 text-base font-bold text-white hover:bg-[#152270] transition-colors">🚀 Send Enquiry on WhatsApp</button>
+            <ConsentCheckbox checked={consent} onChange={setConsent} />
+<button onClick={handleSubmit} className="mt-6 w-full rounded-lg bg-[#1B2B8A] py-4 text-base font-bold text-white hover:bg-[#152270] transition-colors">🚀 Send Enquiry on WhatsApp</button>
           </div>
         </div>
       </section>

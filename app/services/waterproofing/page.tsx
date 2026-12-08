@@ -2,6 +2,7 @@
 
 import { pushLeadEvent, pushWhatsAppFormEvent } from "@/components/call-tracker"
 import { useState } from "react"
+import ConsentCheckbox from "@/components/consent-checkbox"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { Phone, MessageCircle, ChevronDown, CheckCircle, Shield, Star, Clock, Award } from "lucide-react"
@@ -172,8 +173,10 @@ export default function WaterproofingPage() {
   const [wpType, setWpType] = useState("")
   const [urgency, setUrgency] = useState("")
   const [details, setDetails] = useState("")
+  const [consent, setConsent] = useState(false)
 
   const handleSubmit = () => {
+    if (!consent) { alert("Please tick the box to continue."); return }
     if (!name.trim() || !phone.trim()) {
       alert("Please enter your name and phone number.")
       return
@@ -945,7 +948,8 @@ export default function WaterproofingPage() {
               <textarea placeholder="e.g. Terrace leakage, bathroom seepage, damp walls..." rows={3} value={details} onChange={(e) => setDetails(e.target.value)} className="w-full rounded-lg px-4 py-3 text-sm focus:outline-none bg-white text-gray-800 resize-none" />
             </div>
             <div className="md:col-span-2">
-              <button
+              <ConsentCheckbox checked={consent} onChange={setConsent} />
+<button
                 onClick={handleSubmit}
                 className="block w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-4 rounded-lg text-center transition text-lg cursor-pointer">
                 🚀 Send Enquiry on WhatsApp
