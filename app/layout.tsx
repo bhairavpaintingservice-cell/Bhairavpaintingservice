@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import PaymentNotice from '@/components/payment-notice'
 import CallTracker from '@/components/call-tracker'
 import CallNumber from '@/components/call-number'
 
@@ -133,10 +134,11 @@ export default function RootLayout({
       <body className={`${inter.variable} ${playfair.variable} font-sans antialiased`}>
         {/* Google Tag Manager noscript */}
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K58KMSPL" height="0" width="0" style={{display:"none", visibility:"hidden"}}></iframe></noscript>
+        <PaymentNotice />
         <Header />
         <CallTracker />
         <CallNumber />
-        <main className="pt-16">
+        <main className="pt-[100px]">
           {children}
         </main>
         <Footer />
