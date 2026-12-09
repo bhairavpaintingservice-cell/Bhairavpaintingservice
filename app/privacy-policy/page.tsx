@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
           <div>
             <h2 className="text-lg font-bold mb-3" style={{color:"#1B2B8A"}}>Your Rights and Help</h2>
             <p className="mb-3">You can ask us to show, correct or delete your information, withdraw your consent, or name a nominee to act for you.</p>
-            <p>For any help or complaint, message us on WhatsApp: <a href="https://wa.me/918237111229" className="underline" style={{color:"#1B2B8A"}}>+91 8237111229</a> (WhatsApp only, no calls). If the number doesn&apos;t work, email <ProtectedEmailLink className="underline" style={{color:"#1B2B8A"}} />. We will reply within 30 days.</p>
+            <p>For any help or complaint, message us on WhatsApp: +91 8237111229 (WhatsApp only, no calls). If the number doesn&apos;t work, email <ProtectedEmailLink className="underline" style={{color:"#1B2B8A"}} />. We will reply within 30 days.</p>
           </div>
 
           <div>
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
             <p>Name: Parbhat</p>
             <p>Designation: Manager</p>
             <p>Business: Bhairav Painting Services</p>
-            <p>WhatsApp: <a href="https://wa.me/918237111229" className="underline" style={{color:"#1B2B8A"}}>+91 8237111229</a> (WhatsApp only, no calls)</p>
+            <p>WhatsApp: +91 8237111229 (WhatsApp only, no calls)</p>
             <p>Email: <ProtectedEmailLink className="underline" style={{color:"#1B2B8A"}} /></p>
           </div>
 
