@@ -52,7 +52,7 @@ export default function PrivacyPolicyPage() {
 
           <div>
             <h2 className="text-lg font-bold mb-3" style={{color:"#1B2B8A"}}>Who Else Sees It</h2>
-            <p>We never sell your information. We use Google (Analytics, Ads, Tag Manager, Sheets) and Vercel (website hosting). They handle some of your data under their own privacy policies. We share it with nobody else, unless the law asks us to.</p>
+            <p>We never sell your information. We use Google (Analytics, Ads, Tag Manager, Sheets), Meta and Vercel (website hosting). They handle some of your data under their own privacy policies. We share it with nobody else, unless the law asks us to.</p>
           </div>
 
           <div>
