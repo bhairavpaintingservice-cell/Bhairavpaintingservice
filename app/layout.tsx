@@ -6,6 +6,7 @@ import { Footer } from '@/components/footer'
 import PaymentNotice from '@/components/payment-notice'
 import CallTracker from '@/components/call-tracker'
 import CallNumber from '@/components/call-number'
+import CookieBanner from '@/components/cookie-banner'
 
 const inter = { variable: '--font-inter', className: 'font-inter' }
 const playfair = { variable: '--font-playfair', className: 'font-playfair' }
@@ -109,6 +110,27 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Consent Mode v2 (Advanced + Redaction). Must stay ABOVE Google Tag Manager. */}
+        <script dangerouslySetInnerHTML={{__html: `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+          });
+          gtag('set', 'ads_data_redaction', true);
+          gtag('set', 'url_passthrough', true);
+          try {
+            var c = JSON.parse(localStorage.getItem('bps_consent'));
+            if (c) {
+              var v = c.accepted ? 'granted' : 'denied';
+              gtag('consent', 'update', { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v });
+            }
+          } catch (e) {}
+        `}} />
         {/* Google Tag Manager */}
         <script dangerouslySetInnerHTML={{__html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K58KMSPL');`}} />
         {/* Google Analytics */}
@@ -142,6 +164,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <CookieBanner />
         <Analytics />
         <script
           type="application/ld+json"

@@ -2,6 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Phone, Mail, MapPin, MessageCircle, Clock, Facebook, Instagram, Youtube, Linkedin } from "lucide-react"
 import ProtectedEmailLink from "@/components/protected-email-link"
+import CookieSettingsLink from "@/components/cookie-settings-link"
 
 const services = [
   { name: "Residential Painting", href: "/services/residential" },
@@ -21,6 +22,7 @@ const quickLinks = [
   { name: "Contact", href: "/contact" },
   { name: "Privacy Policy", href: "/privacy-policy" },
   { name: "Terms & Conditions", href: "/terms-and-conditions" },
+  { name: "Cookie Policy", href: "/cookie-policy" },
   { name: "Sitemap", href: "/sitemap.xml" },
 ]
 
@@ -113,6 +115,7 @@ export function Footer() {
                   <Link href={item.href} className="text-sm text-white/70 hover:text-white transition-colors">{item.name}</Link>
                 </li>
               ))}
+              <li><CookieSettingsLink /></li>
             </ul>
           </div>
           <div>

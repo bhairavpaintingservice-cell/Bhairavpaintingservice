@@ -2,6 +2,8 @@
 "use client"
 
 import { useEffect } from "react"
+import { hasAdsConsent } from "@/lib/consent"
+import { ATTRIBUTION_KEY } from "@/lib/attribution"
 import {
   captureAttribution,
   getAttributionEventParams,
@@ -51,6 +53,8 @@ export function getGoogleAdsClickIds(): ClickIds {
     }
 
     if (Object.keys(urlIds).length > 0) {
+      // No device storage without Accept on the cookie banner
+      if (!hasAdsConsent()) return urlIds
       localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify({
@@ -241,8 +245,24 @@ export function consumeLeadFlag(): boolean {
 
 export default function CallTracker() {
   useEffect(() => {
-    getGoogleAdsClickIds()
-    captureAttribution()
+    if (hasAdsConsent()) {
+      getGoogleAdsClickIds()
+      captureAttribution()
+    }
+
+    // Cookie banner: Accept -> save click ID now; Reject -> delete saved data
+    function onConsentChange() {
+      if (hasAdsConsent()) {
+        getGoogleAdsClickIds()
+        captureAttribution()
+      } else {
+        try {
+          localStorage.removeItem(STORAGE_KEY)
+          localStorage.removeItem(ATTRIBUTION_KEY)
+        } catch {}
+      }
+    }
+    window.addEventListener("bps-consent-change", onConsentChange)
 
     const lastFired: Record<string, number> = {}
 
@@ -304,6 +324,7 @@ export default function CallTracker() {
 
     return () => {
       document.removeEventListener("click", handleClick)
+      window.removeEventListener("bps-consent-change", onConsentChange)
     }
   }, [])
 
