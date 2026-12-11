@@ -2,18 +2,34 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 type Lang = 'en' | 'hi' | 'mr'
 
 const TEXT: Record<Lang, { msg: [string, string, string]; accept: string; reject: string }> = {
-  en: { msg: ['We use cookies to understand our customers better. Read our ', ' and ', '.'], accept: 'Accept', reject: 'Reject' },
-  hi: { msg: ['हम अपने ग्राहकों को बेहतर समझने के लिए कुकीज़ का उपयोग करते हैं। हमारी ', ' और ', ' पढ़ें।'], accept: 'स्वीकार करें', reject: 'अस्वीकार करें' },
-  mr: { msg: ['आमच्या ग्राहकांना अधिक चांगले समजून घेण्यासाठी आम्ही कुकीज वापरतो. आमची ', ' आणि ', ' वाचा.'], accept: 'स्वीकारा', reject: 'नाकारा' },
+  en: {
+    msg: ['We use cookies to understand our customers better and improve our service. We never sell your data. Read our ', ' and ', '.'],
+    accept: 'Accept',
+    reject: 'Reject',
+  },
+  hi: {
+    msg: ['हम अपने ग्राहकों को बेहतर समझने और अपनी सेवा सुधारने के लिए कुकीज़ का उपयोग करते हैं। हम आपका डेटा कभी नहीं बेचते। हमारी ', ' और ', ' पढ़ें।'],
+    accept: 'स्वीकार करें',
+    reject: 'अस्वीकार करें',
+  },
+  mr: {
+    msg: ['आमच्या ग्राहकांना अधिक चांगले समजून घेण्यासाठी आणि आमची सेवा सुधारण्यासाठी आम्ही कुकीज वापरतो. आम्ही तुमचा डेटा कधीही विकत नाही. आमची ', ' आणि ', ' वाचा.'],
+    accept: 'स्वीकारा',
+    reject: 'नाकारा',
+  },
 }
 
 export default function CookieBanner() {
   const [show, setShow] = useState(false)
   const [lang, setLang] = useState<Lang>('en')
+  const pathname = usePathname()
+  // Let visitors read the policies before choosing
+  const onPolicyPage = pathname === '/privacy-policy' || pathname === '/cookie-policy'
 
   useEffect(() => {
     try {
@@ -25,6 +41,13 @@ export default function CookieBanner() {
     window.addEventListener('bps-open-cookie-settings', open)
     return () => window.removeEventListener('bps-open-cookie-settings', open)
   }, [])
+
+  useEffect(() => {
+    if (!show || onPolicyPage) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [show, onPolicyPage])
 
   function choose(accepted: boolean) {
     const v = accepted ? 'granted' : 'denied'
@@ -41,27 +64,33 @@ export default function CookieBanner() {
     setShow(false)
   }
 
-  if (!show) return null
+  if (!show || onPolicyPage) return null
   const t = TEXT[lang]
 
   return (
-    <div role="region" aria-label="Cookie consent" className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
-      <div className="mx-auto flex max-w-4xl flex-col gap-3 md:flex-row md:items-center">
-        <p className="flex-1 text-sm leading-relaxed text-gray-800">
-          {t.msg[0]}
-          <Link href="/privacy-policy" className="underline">Privacy Policy</Link>
-          {t.msg[1]}
-          <Link href="/cookie-policy" className="underline">Cookie Policy</Link>
-          {t.msg[2]}
-        </p>
-        <div className="flex items-center gap-2">
-          <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language" className="rounded border border-gray-300 bg-white px-2 py-2 text-sm text-gray-800">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="bps-cookie-title" className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <img src="/images/logo-icon.png" alt="" width={36} height={36} className="h-9 w-9" />
+            <span id="bps-cookie-title" className="text-base font-bold" style={{ color: '#1B2B8A' }}>Bhairav Painting Service</span>
+          </div>
+          <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language" className="rounded border border-gray-300 bg-white px-2 py-1 text-sm text-gray-800">
             <option value="en">English</option>
             <option value="hi">हिंदी</option>
             <option value="mr">मराठी</option>
           </select>
-          <button onClick={() => choose(false)} className="min-w-[110px] flex-1 rounded border border-gray-900 bg-gray-900 px-4 py-2 text-sm font-medium text-white">{t.reject}</button>
-          <button onClick={() => choose(true)} className="min-w-[110px] flex-1 rounded border border-gray-900 bg-gray-900 px-4 py-2 text-sm font-medium text-white">{t.accept}</button>
+        </div>
+        <p className="text-sm leading-relaxed text-gray-700">
+          {t.msg[0]}
+          <Link href="/privacy-policy" className="underline" style={{ color: '#1B2B8A' }}>Privacy Policy</Link>
+          {t.msg[1]}
+          <Link href="/cookie-policy" className="underline" style={{ color: '#1B2B8A' }}>Cookie Policy</Link>
+          {t.msg[2]}
+        </p>
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          <button onClick={() => choose(false)} className="rounded-lg px-4 py-3 text-sm font-semibold text-white" style={{ backgroundColor: '#1B2B8A' }}>{t.reject}</button>
+          <button onClick={() => choose(true)} className="rounded-lg px-4 py-3 text-sm font-semibold text-white" style={{ backgroundColor: '#1B2B8A' }}>{t.accept}</button>
         </div>
       </div>
     </div>
