@@ -31,7 +31,7 @@ export function Header() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 p-1.5 flex items-center gap-2">
-            <Image src="/images/logo-icon.png" alt="Bhairav Painting Services" width={40} height={40} className="h-10 w-10 object-contain" priority />
+            <Image src="/images/bhairav-painting-services.jpg" alt="Bhairav Painting Services" width={56} height={56} className="h-14 w-14 object-contain" priority />
             <span className="text-base font-black text-black leading-tight">BHAIRAV PAINTING SERVICES</span>
           </Link>
         </div>
@@ -83,7 +83,7 @@ export function Header() {
           <div className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm">
             <div className="flex items-center justify-between">
               <Link href="/" className="-m-1.5 p-1.5 flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
-                <Image src="/images/logo-icon.png" alt="Bhairav Painting Services" width={36} height={36} className="h-9 w-9 object-contain" />
+                <Image src="/images/bhairav-painting-services.jpg" alt="Bhairav Painting Services" width={56} height={56} className="h-14 w-14 object-contain" />
                 <span className="text-sm font-black text-black">BHAIRAV PAINTING SERVICES</span>
               </Link>
               <button type="button" aria-label="Close menu" className="-m-2.5 rounded-md p-2.5 text-gray-700" onClick={() => setMobileMenuOpen(false)}>

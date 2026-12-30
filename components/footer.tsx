@@ -39,7 +39,7 @@ export function Footer() {
           <div>
             <Link href="/" className="flex items-center gap-2">
               <div className="bg-white rounded-lg p-1 shrink-0">
-                <Image src="/images/logo-icon.png" alt="Bhairav Painting Services" width={36} height={36} className="h-9 w-9 object-contain" />
+                <Image src="/images/bhairav-painting-services.jpg" alt="Bhairav Painting Services" width={56} height={56} className="h-14 w-14 object-contain" />
               </div>
               <span className="text-sm font-black text-white leading-tight">BHAIRAV PAINTING SERVICES</span>
             </Link>

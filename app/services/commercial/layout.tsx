@@ -51,7 +51,7 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "Bhairav Painting Service",
-  "image": "https://bhairavpaintingservice.vercel.app/images/logo.png",
+  "image": "https://bhairavpaintingservice.vercel.app/images/bhairav-painting-services.jpg",
   "url": "https://bhairavpaintingservice.vercel.app",
   "telephone": ["+919158800517", "+917387272917"],
   "email": "bhairavpaintingservice@gmail.com",

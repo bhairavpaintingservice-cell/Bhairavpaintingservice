@@ -72,7 +72,7 @@ export default function CookieBanner() {
       <div role="dialog" aria-modal="true" aria-labelledby="bps-cookie-title" className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <img src="/images/logo-icon.png" alt="" width={36} height={36} className="h-9 w-9" />
+            <img src="/images/bhairav-painting-services.jpg" alt="" width={36} height={36} className="h-9 w-9" />
             <span id="bps-cookie-title" className="text-base font-bold" style={{ color: '#1B2B8A' }}>Bhairav Painting Service</span>
           </div>
           <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language" className="rounded border border-gray-300 bg-white px-2 py-1 text-sm text-gray-800">
