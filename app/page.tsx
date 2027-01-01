@@ -90,7 +90,7 @@ export default function HomePage() {
     <div className="flex flex-col">
 
       {/* ── HERO ── */}
-      <section className="relative flex min-h-[640px] flex-col justify-between overflow-hidden bg-[#790B13] px-4 pt-28 pb-6 text-center text-white">
+      <section className="relative -mt-[100px] flex min-h-[740px] flex-col justify-between overflow-hidden bg-[#790B13] px-4 pt-36 pb-6 text-center text-white">
         <Image src="/images/hero-painting.jpg" alt="Painter painting a wall" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-[#790B13] opacity-55" />
         <div className="relative font-display leading-none text-[clamp(64px,19vw,150px)]">BHAIRAV</div>

@@ -150,3 +150,5 @@ section.bg-orange-500.py-10 *{color:#790B13!important}
 input{accent-color:#790B13}
 /* Logo: show only the round artwork, hiding the square background and edge lines in the file */
 img[src*="bhairav-painting-services"]{clip-path:circle(48% at 50% 50%)}
+/* Home header: no cream strip behind the logo */
+header.on-hero nav>div>a,header.on-hero nav>div>a span,header.on-hero nav>div>div>a,header.on-hero nav>div>button{color:#FFF0DC}

@@ -2,7 +2,8 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 import { Menu, X, MessageCircle, ChevronDown, Mail } from "lucide-react"
 import ProtectedEmailLink from "@/components/protected-email-link"
 
@@ -25,9 +26,18 @@ const navigation = [
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const isHome = usePathname() === "/"
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   return (
-    <header className="fixed top-9 left-0 right-0 z-50 bg-white shadow-sm">
+    <header className={`fixed top-9 left-0 right-0 z-50 ${isHome ? `on-hero ${scrolled ? "bg-[#790B13] shadow-sm" : "bg-transparent"}` : "bg-white shadow-sm"}`}>
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 p-1.5 flex items-center gap-2">
