@@ -148,3 +148,5 @@ section.bg-orange-500.py-10{background:#FFF0DC}
 section.bg-orange-500.py-10 *{color:#790B13!important}
 .bg-green-500.text-white,.bg-red-500.text-white{color:#fff}
 input{accent-color:#790B13}
+/* Logo: show only the round artwork, hiding the square background and edge lines in the file */
+img[src*="bhairav-painting-services"]{clip-path:circle(48% at 50% 50%)}
