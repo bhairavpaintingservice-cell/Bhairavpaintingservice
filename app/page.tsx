@@ -90,54 +90,37 @@ export default function HomePage() {
     <div className="flex flex-col">
 
       {/* ── HERO ── */}
-      <section className="relative min-h-screen bg-[#1B2B8A] flex items-center pt-20 overflow-hidden">
-        <div className="absolute right-0 top-0 w-96 h-96 rounded-full bg-[#2238a8] opacity-40 translate-x-1/2 -translate-y-1/4" />
-        <div className="absolute right-32 bottom-20 w-64 h-64 rounded-full bg-[#2238a8] opacity-25" />
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 lg:px-8 text-center w-full">
-          <div className="inline-flex items-center gap-2 rounded-full border border-orange-400 px-5 py-2 text-xs font-bold uppercase tracking-widest text-orange-400 mb-8">
-            ★ 47+ YEARS EXPERIENCE | TRUSTED PAINTING SERVICE
-          </div>
-          <h1 className="text-4xl font-black text-white sm:text-5xl lg:text-6xl leading-tight">
-            Trusted Painting Services In
-            <span className="block text-orange-500 mt-2">Mumbai, Thane & Bhiwandi</span>
-          </h1>
-          <p className="mt-6 text-lg text-white/75 max-w-2xl mx-auto">
-            Interior, Exterior, Texture & Designer Painting — Professional work with Owner Supervision. Free Site Visit Available!
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="https://wa.me/919158800517?text=Hi%2C%20I%20need%20a%20free%20painting%20quote"
-              target="_blank" rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-lg bg-orange-500 px-8 py-4 text-base font-bold text-white hover:bg-orange-600 transition-colors"
-            >
-              <MessageCircle className="h-5 w-5" />
-              Get Free Quote on WhatsApp
-            </a>
-            <a
+      <section className="relative flex min-h-[640px] flex-col justify-between overflow-hidden bg-[#790B13] px-4 pt-28 pb-6 text-center text-white">
+        <Image src="/images/hero-painting.jpg" alt="Painter painting a wall" fill priority sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-[#790B13] opacity-55" />
+        <div className="relative font-display leading-none text-[clamp(64px,19vw,150px)]">BHAIRAV</div>
+        <div className="relative">
+          <p className="font-display text-3xl mb-3">Made for your walls</p>
+          <h1 className="hero-line mb-4 text-base">Trusted Painting Services In Mumbai, Thane &amp; Bhiwandi</h1>
+          <a href="https://wa.me/919158800517?text=Hi%2C%20I%20need%20a%20free%20painting%20quote" target="_blank" rel="noopener noreferrer" className="inline-block rounded-lg bg-white px-5 py-3 font-semibold text-[#790B13]">Get a free quote</a>
+          <div className="mt-2 flex flex-wrap justify-center gap-x-6"><a
               href="tel:+919158800517"
-              className="flex items-center justify-center gap-2 rounded-lg border-2 border-white px-8 py-4 text-base font-bold text-white hover:bg-white/10 transition-colors"
+              className="flex items-center gap-2 py-2 text-sm font-semibold text-white"
             >
               <Phone className="h-5 w-5" />
               Call Now: 9158800517
-            </a>
-      <a
+            </a><a
               href="tel:+917387272917"
-              className="flex items-center justify-center gap-2 rounded-lg border-2 border-white px-8 py-4 text-base font-bold text-white hover:bg-white/10 transition-colors"
+              className="flex items-center gap-2 py-2 text-sm font-semibold text-white"
             >
               <Phone className="h-5 w-5" />
               Call Now: 7387272917
-            </a>
-          </div>
-          <div className="mt-12 flex flex-wrap justify-center gap-3">
-            {heroPills.map((item) => (
-              <span key={item} className="flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm text-white">
-                <CheckCircle className="h-4 w-4 text-orange-400 shrink-0" />
-                {item}
-              </span>
-            ))}
+            </a></div>
+          <div className="mx-auto mt-4 grid max-w-3xl grid-cols-4 gap-2 border-t border-white pt-3 text-left text-xs">
+            <span>48+ years<br />experience</span><span>500+ projects<br />completed</span><span>Owner<br />supervised</span><span>Free<br />site visit</span>
           </div>
         </div>
       </section>
+      <div className="flex flex-wrap justify-center gap-2 bg-[#790B13] px-4 py-4">
+        {heroPills.map((item) => (
+          <span key={item} className="flex items-center gap-1.5 rounded-full border border-white px-3 py-1 text-xs text-white"><CheckCircle className="h-3 w-3 shrink-0" />{item}</span>
+        ))}
+      </div>
 
       {/* ── STATS ── */}
       <section className="bg-orange-500 py-10">
@@ -208,9 +191,9 @@ export default function HomePage() {
                   <Image src={service.image} alt={service.title} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-cover" />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-lg font-bold text-[#1B2B8A]">{service.title}</h3>
+                  <h3 className="text-lg font-bold text-[#790B13]">{service.title}</h3>
                   <p className="mt-2 text-sm text-gray-500">{service.description}</p>
-                  <Link href={service.href} className="mt-4 inline-flex items-center rounded-lg bg-[#1B2B8A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#152270] transition-colors">
+                  <Link href={service.href} className="mt-4 inline-flex items-center rounded-lg bg-[#790B13] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5c080e] transition-colors">
                     View Service →
                   </Link>
                 </div>
@@ -245,7 +228,7 @@ export default function HomePage() {
       </section>
 
       {/* ── OUR PROCESS ── */}
-      <section className="py-20 bg-[#1B2B8A]">
+      <section className="py-20 bg-[#790B13]">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <span className="inline-block rounded-full border border-orange-400 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-orange-400">Our Process</span>
           <h2 className="mt-3 text-3xl font-black text-white sm:text-4xl">
@@ -357,7 +340,7 @@ export default function HomePage() {
           <p className="mt-3 text-gray-500">Professional painting services across Mumbai Metropolitan Region.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {areas.map((area) => (
-              <span key={area} className="flex items-center gap-2 rounded-full bg-[#1B2B8A] px-5 py-2.5 text-sm font-semibold text-white">
+              <span key={area} className="flex items-center gap-2 rounded-full bg-[#790B13] px-5 py-2.5 text-sm font-semibold text-white">
                 <MapPin className="h-4 w-4" />
                 {area}
               </span>
