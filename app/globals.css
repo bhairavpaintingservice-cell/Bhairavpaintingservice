@@ -146,5 +146,5 @@ h1.hero-line{font-family:Montserrat,sans-serif!important}
 :is([class*="bg-[#790B13]"],[class*="bg-[#1B2B8A]"]) .bg-orange-500,.bg-orange-600 :is([class*="bg-[#790B13]"],[class*="bg-[#1B2B8A]"]){background:#FFF0DC;color:#790B13}
 section.bg-orange-500.py-10{background:#FFF0DC}
 section.bg-orange-500.py-10 *{color:#790B13!important}
-.bg-green-500,.bg-red-500{background:#790B13!important;border:2px solid #FFF0DC}
+.bg-green-500.text-white,.bg-red-500.text-white{color:#fff}
 input{accent-color:#790B13}
