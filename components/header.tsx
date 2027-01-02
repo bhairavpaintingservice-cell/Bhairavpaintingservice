@@ -42,7 +42,6 @@ export function Header() {
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 p-1.5 flex items-center gap-2">
             <Image src="/images/bhairav-painting-services.jpg" alt="Bhairav Painting Services" width={56} height={56} className="h-14 w-14 object-contain" priority />
-            <span className="text-base font-black text-black leading-tight">BHAIRAV PAINTING SERVICES</span>
           </Link>
         </div>
         <div className="flex lg:hidden">
